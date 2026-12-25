@@ -1,0 +1,563 @@
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+main {
+  max-width: 40rem;
+  padding: 2rem;
+}
+
+form {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+input {
+  display: block;
+  width: 100%;
+}
+
+/* Main container */
+
+main {
+  width: 92%;
+  max-width: 48rem;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(30, 41, 59, 0.08);
+}
+
+/* Header */
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+header img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.2);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+/* Form */
+
+form {
+  margin-bottom: 2rem;
+}
+
+form p {
+  margin: 1rem 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  color: var(--text);
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+input:focus {
+  background: white;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* Add goal button */
+
+form button {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  margin-top: 0.5rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+form button:hover {
+  background: var(--primary-hover);
+}
+
+form button:active {
+  transform: scale(0.98);
+}
+
+/* Goals list */
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+/* Goal cards */
+
+li {
+  min-width: 0;
+  padding: 1.25rem;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  overflow-wrap: anywhere;
+}
+
+li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(30, 41, 59, 0.08);
+}
+
+li article {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+li h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+li p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Delete button */
+
+li button {
+  flex-shrink: 0;
+  padding: 0.4rem 0.65rem;
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+li button:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* Information box */
+
+.infobox {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.infobox h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.infobox p {
+  margin: 0;
+}
+
+/* Hint */
+
+.infobox-hint {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #4338ca;
+}
+
+/* Warning levels */
+
+.infobox-warning.warning--low {
+  background: #fefce8;
+  border-color: #fde68a;
+  color: #854d0e;
+}
+
+.infobox-warning.warning--medium {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #c2410c;
+}
+
+.infobox-warning.warning--high {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+/* Keyboard accessibility */
+
+button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  main {
+    margin: 1rem auto;
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none;
+  }
+
+  li:hover,
+  form button:active {
+    transform: none;
+  }
+}
+
+.infobox {
+  width: 100%;
+  margin: 1rem 0;
+}
+
+/* Main container */
+
+main {
+  width: 92%;
+  max-width: 48rem;
+  margin: 3rem auto;
+  padding: 2.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(30, 41, 59, 0.08);
+}
+
+/* Header */
+
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+header img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.2);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+/* Form */
+
+form {
+  margin-bottom: 2rem;
+}
+
+form p {
+  margin: 1rem 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  color: var(--text);
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+input:focus {
+  background: white;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+}
+
+/* Add goal button */
+
+form button {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  margin-top: 0.5rem;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+
+form button:hover {
+  background: var(--primary-hover);
+}
+
+form button:active {
+  transform: scale(0.98);
+}
+
+/* Goals list */
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+/* Goal cards */
+
+li {
+  min-width: 0;
+  padding: 1.25rem;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  overflow-wrap: anywhere;
+}
+
+li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(30, 41, 59, 0.08);
+}
+
+li article {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+li h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+li p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Delete button */
+
+li button {
+  flex-shrink: 0;
+  padding: 0.4rem 0.65rem;
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+li button:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* Information box */
+
+.infobox {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.infobox h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.infobox p {
+  margin: 0;
+}
+
+/* Hint */
+
+.infobox-hint {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #4338ca;
+}
+
+/* Warning levels */
+
+.infobox-warning.warning--low {
+  background: #fefce8;
+  border-color: #fde68a;
+  color: #854d0e;
+}
+
+.infobox-warning.warning--medium {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #c2410c;
+}
+
+.infobox-warning.warning--high {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+/* Keyboard accessibility */
+
+button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  main {
+    margin: 1rem auto;
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none;
+  }
+
+  li:hover,
+  form button:active {
+    transform: none;
+  }
+}
